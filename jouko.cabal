@@ -1,0 +1,83 @@
+cabal-version: 2.2
+
+-- This file has been generated from package.yaml by hpack version 0.39.1.
+--
+-- see: https://github.com/sol/hpack
+
+name:           jouko
+version:        0.1.0.0
+synopsis:       Compile team logic formulas to SAT and ASP
+author:         Niklas Kunz
+maintainer:     Niklas Kunz
+copyright:      2026 Niklas Kunz
+license:        BSD-3-Clause
+license-file:   LICENSE
+build-type:     Simple
+extra-source-files:
+    README.md
+
+library
+  exposed-modules:
+      Jouko
+      Jouko.CLI
+      TeamLogic.Compiler
+      TeamLogic.Model
+      TeamLogic.Syntax
+      TeamLogic.Validation
+      TeamLogic.SExpr
+      TeamLogic.Instance
+      TeamLogic.Parser
+      TeamLogic.IR
+      TeamLogic.IR.Model
+      TeamLogic.IR.Render
+      TeamLogic.SAT
+      TeamLogic.ASP
+      TeamLogic.Solver
+  other-modules:
+      TeamLogic.IR.Types
+      TeamLogic.IR.Build
+      TeamLogic.IR.Semantics
+  hs-source-dirs:
+      src
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+  build-depends:
+      base >=4.7 && <5
+    , containers
+    , mtl
+    , process
+  default-language: Haskell2010
+
+executable jouko-exe
+  main-is: Main.hs
+  other-modules:
+      Paths_jouko
+  autogen-modules:
+      Paths_jouko
+  hs-source-dirs:
+      app
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      base >=4.7 && <5
+    , containers
+    , jouko
+    , mtl
+    , process
+  default-language: Haskell2010
+
+test-suite jouko-test
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      Paths_jouko
+  autogen-modules:
+      Paths_jouko
+  hs-source-dirs:
+      test
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+  build-depends:
+      base >=4.7 && <5
+    , containers
+    , jouko
+    , mtl
+    , process
+  default-language: Haskell2010
